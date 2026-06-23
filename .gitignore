@@ -1,0 +1,25 @@
+# Dependencies
+/node_modules
+
+# Next.js build output
+/.next
+/out
+
+# Production build
+/build
+
+# Secrets — NEVER commit the real API key. Only the example file is committed.
+.env
+.env.local
+.env*.local
+
+# Logs and OS noise
+*.log
+.DS_Store
+
+# TypeScript / Jest caches
+*.tsbuildinfo
+/coverage
+
+# Vercel
+.vercel

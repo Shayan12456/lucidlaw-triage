@@ -1,0 +1,64 @@
+## LucidLaw Triage Prototype — Progress Log
+
+### Status: 🔄 In Progress (build + tests complete; live verify + deploy pending)
+
+Plan: /Users/shayan/.claude/plans/users-shayan-downloads-lucidlaw-technic-silly-wilkes.md
+
+---
+
+### Block 0: Scaffold — ✅ Complete
+- New git repo at anyhand.io copy/lucidlaw/.
+- Next.js 16 (App Router) + React 19 + TypeScript (strict) on Node 26.
+- Deps: @anthropic-ai/sdk, zod. Dev: jest + next/jest, @testing-library/*.
+- Config: package.json, tsconfig.json (strict, "@/*" alias), next.config.mjs,
+  jest.config.js (node env + jsdom per-file, "@/" moduleNameMapper), jest.setup.ts,
+  .gitignore, .env.local.example.
+
+### Block 1: Core library — ✅ Complete
+- lib/schema.ts — Zod TriageSchema (the JSON contract) + inferred TriageResult
+  type + CATEGORIES/URGENCY/DEFAULT_JURISDICTION/CATEGORY_LABELS constants.
+- lib/jurisdiction.ts — pure normalizeJurisdiction(): city/abbrev/state -> canonical
+  AU state, word-boundary guard for short abbreviations, default fallback.
+- lib/prompt.ts — SYSTEM_PROMPT (categories, jurisdiction rules, urgency/escalation
+  rubrics, brand voice + BANNED_WORDS) and buildUserContent().
+- lib/claude.ts — createClaudeClient() (fails fast w/o key); TRIAGE_MODEL = claude-sonnet-4-6.
+- lib/triage.ts — injectable TriageModel seam; claudeTriageModel() (structured output
+  via zodOutputFormat + messages.parse, typed-error mapping); pure buildTriageResult()
+  + clampConfidence(); classifySituation() orchestrator with input validation.
+- lib/testCases.ts — the 5 brief test inputs (shared by UI + tests).
+- Decision: model call hidden behind a one-method interface so logic is unit-testable
+  with a fake client (mirrors the AnyHand backend pattern) — no network in tests.
+
+### Block 2: API route + UI — ✅ Complete
+- app/api/triage/route.ts — thin POST handler; body validation (400), error-kind ->
+  HTTP-status map (400/429/502/503/500); runtime = nodejs.
+- app/page.tsx — client UI: textarea, Get-guidance button, 5 one-click test buttons,
+  loading/error states, ResultCard, collapsible raw-JSON view.
+- components/ResultCard.tsx — presentational render of a TriageResult (tested).
+- components/TestCaseButtons.tsx — the 5 demo chips.
+- app/layout.tsx + app/globals.css — LucidLaw navy/cream/gold theme, accessible.
+
+### Block 3: Tests — ✅ Complete
+- __tests__/: schema, jurisdiction, prompt, triage (fake model + adapter error
+  mapping via Object.create on Anthropic prototypes), route (mocked lib),
+  result-card (jsdom). Plus shared fixtures.ts factory.
+- Result: 6 suites, 75 tests, ALL PASSING. tsc --noEmit clean. `npm run build` OK
+  (route /api/triage dynamic; / static).
+
+### Block 4: Docs — ✅ Complete (live outputs pending)
+- README.md — full brief-mandated sections incl. architecture, key decisions,
+  "first three things for production", limitations, and the brand-voice "claim"
+  inconsistency flag. Live demo/repo URLs + the 5 live JSON outputs marked TODO.
+- progress.txt — this file.
+
+### Next steps (Block 5)
+- Local live verify: set ANTHROPIC_API_KEY in .env.local, npm run dev, run all 5
+  cases, capture real JSON outputs into README.
+- git commit; push to a public GitHub repo.
+- Deploy to Vercel; set ANTHROPIC_API_KEY env var; re-run 5 cases on live URL.
+- Paste live URL + repo link + 5 outputs into README.
+
+### Blockers / decisions needed
+- Needs the user's own Claude API key (brief: "use your own"), a Vercel account
+  (free), and a GitHub repo for the submission links. These are external and must
+  be provided to complete live verification + deployment.

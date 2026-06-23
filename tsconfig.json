@@ -1,0 +1,48 @@
+{
+  // TypeScript compiler configuration.
+  // We turn on "strict" so the compiler catches whole classes of mistakes
+  // (null/undefined misuse, implicit `any`, etc.) before the code ever runs.
+  // For a legal-triage tool, that extra safety is worth it.
+  "compilerOptions": {
+    "target": "ES2022", // Output modern JS; Node 26 + modern browsers support it.
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "ES2022"
+    ], // Types available: browser DOM + modern JS.
+    "allowJs": false, // We are TypeScript-only — no plain .js source files.
+    "skipLibCheck": true, // Don't type-check inside node_modules (faster builds).
+    "strict": true, // The big one: all strict type-checking flags ON.
+    "noEmit": true, // Next.js does the actual compiling; tsc is only for checking.
+    "esModuleInterop": true, // Lets us `import x from "cjs-module"` cleanly.
+    "module": "esnext", // Use ES module syntax (import/export).
+    "moduleResolution": "bundler", // Matches how Next/bundlers resolve imports.
+    "resolveJsonModule": true, // Allow importing .json files as objects.
+    "isolatedModules": true, // Each file must be compilable on its own (Next requirement).
+    "jsx": "react-jsx", // React 17+ automatic JSX runtime (set by Next.js).
+    "incremental": true, // Cache type info between runs for speed.
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ], // Enables Next.js-aware type hints.
+    // Path alias: `@/lib/foo` instead of long relative paths like `../../lib/foo`.
+    // With "bundler" module resolution, paths resolve relative to this file —
+    // no deprecated `baseUrl` needed.
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
