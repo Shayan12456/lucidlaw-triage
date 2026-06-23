@@ -1,6 +1,6 @@
 ## LucidLaw Triage Prototype — Progress Log
 
-### Status: 🔄 In Progress (build + tests complete; live verify + deploy pending)
+### Status: ✅ Build + tests + LIVE local verification complete; deploy is user's to do.
 
 Plan: /Users/shayan/.claude/plans/users-shayan-downloads-lucidlaw-technic-silly-wilkes.md
 
@@ -51,14 +51,27 @@ Plan: /Users/shayan/.claude/plans/users-shayan-downloads-lucidlaw-technic-silly-
   inconsistency flag. Live demo/repo URLs + the 5 live JSON outputs marked TODO.
 - progress.txt — this file.
 
-### Next steps (Block 5)
-- Local live verify: set ANTHROPIC_API_KEY in .env.local, npm run dev, run all 5
-  cases, capture real JSON outputs into README.
-- git commit; push to a public GitHub repo.
-- Deploy to Vercel; set ANTHROPIC_API_KEY env var; re-run 5 cases on live URL.
-- Paste live URL + repo link + 5 outputs into README.
+### Block 5: Live verification — ✅ Complete
+- Key placed in gitignored .env.local (NOT committed; example file holds only a
+  placeholder; git status verified clean).
+- Ran `npm run dev` and hit POST /api/triage with all 5 brief inputs against the
+  real Claude API. Results (all HTTP 200), captured verbatim into README:
+    Test 1 -> tenancy_and_housing, South Australia (from "Adelaide"), conf 0.95.
+    Test 2 -> employment, default jurisdiction, high urgency, escalate true.
+    Test 3 -> consumer_rights, default jurisdiction, conf 0.95.
+    Test 4 -> family_law, escalate true, high urgency (children involved).
+    Test 5 -> tenancy_and_housing, conf 0.45, needs_clarification true + question.
+  Edge: empty input -> HTTP 400 with clear message. Brand voice held (no banned
+  words; "get your bond released", not "claim").
 
-### Blockers / decisions needed
-- Needs the user's own Claude API key (brief: "use your own"), a Vercel account
-  (free), and a GitHub repo for the submission links. These are external and must
-  be provided to complete live verification + deployment.
+### Remaining (USER's to do — they chose to publish themselves)
+- Push to a public GitHub repo (gh is authed as autoagentifyco, or use your own).
+- Deploy to Vercel (CLI logged in as anyhandio-1023, or import the repo in the
+  dashboard); set ANTHROPIC_API_KEY env var; re-run the 5 cases on the live URL.
+- Paste the live URL + repo link into the two TODO spots at the top of README.md.
+
+### Security note
+- The API key was briefly pasted into the tracked .env.local.example; it was
+  immediately moved to gitignored .env.local and the example restored to a
+  placeholder before any further commit. Consider rotating the key after the
+  assessment as good hygiene, since it appeared in plaintext during setup.

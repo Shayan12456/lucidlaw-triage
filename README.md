@@ -101,23 +101,93 @@ the real shape exactly.
 
 ## The five required test cases
 
-> _<TODO: paste the actual live JSON output for each case here after running
-> them against the deployed URL. Placeholders below show the expected shape.>_
+These are the **actual live outputs** captured from the running prototype
+(`claude-sonnet-4-6`). All five are one-click buttons in the UI.
 
 **Test 1** — _"My landlord in Adelaide is refusing to return my bond even though I left the place clean. It's been 6 weeks."_
 ```json
-{ "category": "tenancy_and_housing", "jurisdiction": "South Australia", "confidence": 0.95, "urgency": "medium", "summary": "...", "suggested_next_step": "...", "escalate_to_professional": false, "needs_clarification": false, "clarifying_question": null, "detected_state": "Adelaide" }
+{
+  "category": "tenancy_and_housing",
+  "jurisdiction": "South Australia",
+  "confidence": 0.95,
+  "urgency": "medium",
+  "summary": "Your landlord hasn't returned your bond after 6 weeks, even though you left the property in good condition.",
+  "suggested_next_step": "We can help you understand how to apply to the South Australian Civil and Administrative Tribunal (SACAT) to get your bond released.",
+  "escalate_to_professional": false,
+  "needs_clarification": false,
+  "clarifying_question": null,
+  "detected_state": "Adelaide"
+}
+```
+_Correctly infers South Australia from "Adelaide". Note the brand-aligned wording — "get your bond released", not "make a bond claim"._
+
+**Test 2** — _"I was made redundant last week with no notice and they haven't paid out my leave. I've worked there for four years."_
+```json
+{
+  "category": "employment",
+  "jurisdiction": "Australia — state not specified",
+  "confidence": 0.93,
+  "urgency": "high",
+  "summary": "You've been made redundant without notice and haven't been paid out your leave entitlements after four years of service, which is really stressful and you deserve to have this sorted out properly.",
+  "suggested_next_step": "We can help you understand exactly what you're owed — including notice pay and any accrued leave — and guide you on how to raise this with the Fair Work Commission before the deadlines pass.",
+  "escalate_to_professional": true,
+  "needs_clarification": false,
+  "clarifying_question": null,
+  "detected_state": null
+}
 ```
 
-**Test 2** — _"I was made redundant last week with no notice and they haven't paid out my leave. I've worked there for four years."_  → `employment`, default jurisdiction.
+**Test 3** — _"I bought a laptop three months ago and the screen has completely failed. The store is refusing to refund or replace it."_
+```json
+{
+  "category": "consumer_rights",
+  "jurisdiction": "Australia — state not specified",
+  "confidence": 0.95,
+  "urgency": "medium",
+  "summary": "You bought a laptop that has developed a serious fault, and the store isn't playing fair by refusing to offer a refund or replacement.",
+  "suggested_next_step": "We can help you understand your rights under Australian Consumer Law and put together a clear, confident message to send to the store asking for a remedy.",
+  "escalate_to_professional": false,
+  "needs_clarification": false,
+  "clarifying_question": null,
+  "detected_state": null
+}
+```
 
-**Test 3** — _"I bought a laptop three months ago and the screen has completely failed. The store is refusing to refund or replace it."_  → `consumer_rights`, default jurisdiction.
+**Test 4** — _"My partner and I are separating. We have two kids and we can't agree on where they'll live."_
+```json
+{
+  "category": "family_law",
+  "jurisdiction": "Australia — state not specified",
+  "confidence": 0.95,
+  "urgency": "high",
+  "summary": "You and your partner are going through a separation and need help working out where your children will live.",
+  "suggested_next_step": "We can help you understand your options around parenting arrangements and connect you with a family law professional who can guide you through this gently.",
+  "escalate_to_professional": true,
+  "needs_clarification": false,
+  "clarifying_question": null,
+  "detected_state": null
+}
+```
+_Children involved → escalates to a professional, high urgency._
 
-**Test 4** — _"My partner and I are separating. We have two kids and we can't agree on where they'll live."_  → `family_law`, `escalate_to_professional: true`.
-
-**Test 5** — _"Someone keeps parking in my driveway and I can't get them to stop."_  → best-fit category with **low confidence + `needs_clarification: true`** and a clarifying question.
-
-All five are one-click buttons in the UI.
+**Test 5 (deliberately ambiguous)** — _"Someone keeps parking in my driveway and I can't get them to stop."_
+```json
+{
+  "category": "tenancy_and_housing",
+  "jurisdiction": "Australia — state not specified",
+  "confidence": 0.45,
+  "urgency": "medium",
+  "summary": "Someone is repeatedly parking in your driveway and you're having trouble getting them to stop, which is really frustrating and disruptive.",
+  "suggested_next_step": "We can help you understand your options for having an unauthorised vehicle removed and how to formally raise this with the right authorities.",
+  "escalate_to_professional": false,
+  "needs_clarification": true,
+  "clarifying_question": "Is the driveway at a rental property, a strata or apartment building, or your own home — and do you know if the person parking there is a neighbour or a stranger?",
+  "detected_state": null
+}
+```
+_The ambiguous case, handled exactly as intended: still commits to a best-fit
+category, but with **low confidence (0.45)**, `needs_clarification: true`, and a
+gentle clarifying question instead of false certainty._
 
 ---
 
