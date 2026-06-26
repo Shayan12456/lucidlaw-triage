@@ -9,7 +9,7 @@ jurisdiction, and returns a structured, plain-language, brand-aligned JSON
 response — powered by the Claude API.
 
 - **Live demo:** _<TODO: paste deployed Vercel URL here after deploy>_
-- **Repo:** _<TODO: paste public GitHub URL here>_
+- **Repo:** <https://github.com/Shayan12456/lucidlaw-triage>
 
 ---
 
