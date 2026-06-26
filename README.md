@@ -257,6 +257,19 @@ tokens. The live behaviour is demonstrated on the deployed URL.
    category + jurisdiction, and hand over a pre-briefed summary — the
    professional-side value the platform promises.
 
+## A note on clarifying questions (by design)
+
+When an input is genuinely ambiguous (e.g. the driveway case — Test 5), the
+engine still commits to a best-fit category **and** sets `needs_clarification:
+true` with one gentle `clarifying_question`, rather than faking certainty. Clear
+inputs are classified confidently with `clarifying_question: null` and no
+question — I verified this against the live API across all five brief cases plus
+extra unambiguous inputs, and only the deliberately-vague case triggered a
+question. So a question in the response is the *intended* graceful handling, not
+a half-finished step. The natural next move is to wire that single clarifying
+question into a short multi-turn conversation; this prototype is intentionally
+single-turn, as the brief asks.
+
 ## Known edge cases & limitations
 
 - The brand-voice vs. example "claim" inconsistency noted above.
