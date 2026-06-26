@@ -8,7 +8,7 @@ prototype classifies it into one of four categories, detects the Australian
 jurisdiction, and returns a structured, plain-language, brand-aligned JSON
 response — powered by the Claude API.
 
-- **Live demo:** _<TODO: paste deployed Vercel URL here after deploy>_
+- **Live demo:** <https://lucidlaw-triage.vercel.app>
 - **Repo:** <https://github.com/Shayan12456/lucidlaw-triage>
 
 ---
