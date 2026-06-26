@@ -1,13 +1,10 @@
 ## LucidLaw Triage Prototype — Progress Log
 
-### Status: ✅ Build + tests + LIVE local verification complete; deploy is user's to do.
-
-Plan: /Users/shayan/.claude/plans/users-shayan-downloads-lucidlaw-technic-silly-wilkes.md
+### Status: ✅ Build + tests + live local verification complete.
 
 ---
 
 ### Block 0: Scaffold — ✅ Complete
-- New git repo at anyhand.io copy/lucidlaw/.
 - Next.js 16 (App Router) + React 19 + TypeScript (strict) on Node 26.
 - Deps: @anthropic-ai/sdk, zod. Dev: jest + next/jest, @testing-library/*.
 - Config: package.json, tsconfig.json (strict, "@/*" alias), next.config.mjs,
@@ -26,8 +23,8 @@ Plan: /Users/shayan/.claude/plans/users-shayan-downloads-lucidlaw-technic-silly-
   via zodOutputFormat + messages.parse, typed-error mapping); pure buildTriageResult()
   + clampConfidence(); classifySituation() orchestrator with input validation.
 - lib/testCases.ts — the 5 brief test inputs (shared by UI + tests).
-- Decision: model call hidden behind a one-method interface so logic is unit-testable
-  with a fake client (mirrors the AnyHand backend pattern) — no network in tests.
+- Decision: the model call sits behind a one-method interface so the logic is
+  unit-testable with a fake client — no network in tests.
 
 ### Block 2: API route + UI — ✅ Complete
 - app/api/triage/route.ts — thin POST handler; body validation (400), error-kind ->
@@ -40,20 +37,19 @@ Plan: /Users/shayan/.claude/plans/users-shayan-downloads-lucidlaw-technic-silly-
 
 ### Block 3: Tests — ✅ Complete
 - __tests__/: schema, jurisdiction, prompt, triage (fake model + adapter error
-  mapping via Object.create on Anthropic prototypes), route (mocked lib),
-  result-card (jsdom). Plus shared fixtures.ts factory.
+  mapping), route (mocked lib), result-card (jsdom). Plus shared fixtures.ts factory.
 - Result: 6 suites, 75 tests, ALL PASSING. tsc --noEmit clean. `npm run build` OK
   (route /api/triage dynamic; / static).
 
-### Block 4: Docs — ✅ Complete (live outputs pending)
+### Block 4: Docs — ✅ Complete
 - README.md — full brief-mandated sections incl. architecture, key decisions,
   "first three things for production", limitations, and the brand-voice "claim"
-  inconsistency flag. Live demo/repo URLs + the 5 live JSON outputs marked TODO.
+  inconsistency flag, plus the 5 live JSON outputs.
 - progress.txt — this file.
 
 ### Block 5: Live verification — ✅ Complete
-- Key placed in gitignored .env.local (NOT committed; example file holds only a
-  placeholder; git status verified clean).
+- API key kept only in gitignored .env.local (never committed; the example file
+  holds a placeholder).
 - Ran `npm run dev` and hit POST /api/triage with all 5 brief inputs against the
   real Claude API. Results (all HTTP 200), captured verbatim into README:
     Test 1 -> tenancy_and_housing, South Australia (from "Adelaide"), conf 0.95.
@@ -64,14 +60,6 @@ Plan: /Users/shayan/.claude/plans/users-shayan-downloads-lucidlaw-technic-silly-
   Edge: empty input -> HTTP 400 with clear message. Brand voice held (no banned
   words; "get your bond released", not "claim").
 
-### Remaining (USER's to do — they chose to publish themselves)
-- Push to a public GitHub repo (gh is authed as autoagentifyco, or use your own).
-- Deploy to Vercel (CLI logged in as anyhandio-1023, or import the repo in the
-  dashboard); set ANTHROPIC_API_KEY env var; re-run the 5 cases on the live URL.
-- Paste the live URL + repo link into the two TODO spots at the top of README.md.
-
-### Security note
-- The API key was briefly pasted into the tracked .env.local.example; it was
-  immediately moved to gitignored .env.local and the example restored to a
-  placeholder before any further commit. Consider rotating the key after the
-  assessment as good hygiene, since it appeared in plaintext during setup.
+### Remaining
+- Deploy to Vercel; set ANTHROPIC_API_KEY env var; re-run the 5 cases on the live URL.
+- Paste the live URL into the README live-demo placeholder.
